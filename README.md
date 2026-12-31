@@ -1,6 +1,19 @@
 # Financial Logic Engine Kernel
 
+> **Language:** [English](README.md) | [한국어](README.ko.md)
+
 Financial Logic Engine Kernel is a standalone Java 17 library for compiling and evaluating typed financial expressions. It provides arithmetic with configurable decimal policies, reusable compiled plans, typed bindings and structured results, rule tables and rule sets, and a versioned scalar function SPI.
+
+## Project purpose
+
+Financial Logic Engine Kernel separates financial calculation logic from business systems so that monetary computations can be expressed, compiled, and evaluated independently of the surrounding application. The kernel is designed for:
+
+- **Precise, deterministic, and reproducible financial calculations** using `BigDecimal` decimal arithmetic with configurable division and rounding policies.
+- **Independent and reusable Java library** with zero runtime dependencies.
+- **Expression and business rule processing** through compilation into reusable plans, typed bindings, and structured results.
+- **Long-term evolution** toward financial mathematics, financial product evaluation, and risk analysis.
+
+The Kernel focuses strictly on calculation correctness and determinism. Runtime orchestration, adapter integration, and deployment concerns are kept outside its scope.
 
 ## Features
 
@@ -19,7 +32,7 @@ Financial Logic Engine Kernel is a standalone Java 17 library for compiling and 
 ## Build
 
 ```sh
-gradle --no-daemon build
+./gradlew --no-daemon build
 ```
 
 A successful build produces `build/libs/engine-kernel-0.1.0.jar`.
@@ -84,10 +97,18 @@ src/main/java/com/finlogic/engine/
 Run the synthetic test suite:
 
 ```sh
-gradle --no-daemon test
+./gradlew --no-daemon test
 ```
 
-The tests cover arithmetic, schema binding, rule tables, scalar functions, and standalone consumption.
+The tests cover arithmetic, schema binding, rule tables, scalar functions, and standalone consumption. See [TEST_PLAN.md](TEST_PLAN.md) for the synthetic test plan.
+
+## Release notes
+
+See [CHANGELOG.md](CHANGELOG.md) for the v0.1.0 release notes.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for the project's long-term development direction.
 
 ## License
 
