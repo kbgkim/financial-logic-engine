@@ -1,0 +1,21 @@
+# Gradle and Java outputs
+.gradle/
+build/
+out/
+*.class
+
+# Editor files
+.idea/
+.vscode/
+*.iml
+
+# Local configuration and OS files
+.env
+.env.*
+/local.properties
+.DS_Store
+Thumbs.db
+
+# Local Gradle distribution and test dependencies
+gradle-local/
+lib/

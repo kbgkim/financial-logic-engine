@@ -1,0 +1,54 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'com.finlogic'
+version = '0.1.0'
+
+repositories {
+    mavenCentral()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'
+}
+
+def kernelEntryPoint = layout.projectDirectory.file(
+    'src/main/java/com/finlogic/engine/api/Engine.java'
+)
+def syntheticTests = fileTree('src/test/java') {
+    include '**/*Test.java'
+}
+
+tasks.register('verifyKernelInputs') {
+    doLast {
+        if (!kernelEntryPoint.asFile.isFile()) {
+            throw new GradleException(
+                'Kernel sources are missing. Add the approved Kernel tree before building.'
+            )
+        }
+        if (syntheticTests.isEmpty()) {
+            throw new GradleException(
+                'Synthetic tests are missing. Add the release tests under src/test/java.'
+            )
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    dependsOn 'verifyKernelInputs'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    filter {
+        includeTestsMatching '*Test'
+        failOnNoMatchingTests = true
+    }
+}
